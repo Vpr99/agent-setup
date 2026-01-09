@@ -102,3 +102,9 @@ After all that, review the code once in GitHub.
 - Multiple model perspectives on implementation
 - Iterated on issues found during QA
 - This review is a sanity check, not the first line of defense
+
+---
+
+## What I'm also thinking about (but haven't explored)
+
+1. Making a "real" ralph (aka a bash loop) and (maybe) replacing beads with a simple `prd.json` file. Read: https://www.aihero.dev/tips-for-ai-coding-with-ralph-wiggum
