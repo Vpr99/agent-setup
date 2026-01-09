@@ -1,21 +1,28 @@
 # How I'm Writing Code (c/a 1/9/2026)
 
-I've been promising to write this up. Here's how I'm actually coding with AI these days.
-
-## My Setup
-
-- OpenCode with Claude Opus as the main agent
+- OpenCode with Claude Opus as the main agent. Claude Code is fine, this is more just personal preference, but it's nice for the multi-agent stuff.
 - Sub-agents for parallel work: Opus, GPT-5.2, Gemini 3 Pro, GLM-4.7 (rotating experimental slot)
-- [Beads](https://github.com/steveyegge/beads) for task management
+- [Beads](https://github.com/steveyegge/beads) for AGENT task management
 - [bv](https://github.com/Dicklesworthstone/beads_viewer) to visualize/triage
 
-**The key insight:** it's way easier to iterate on a plan than on code. Front-load the arguing, let multiple models poke holes, only implement once there's nothing left to debate.
 
-**Why this seems like a lot of steps but isn't:**
+tl;dr: It's way easier to iterate on a plan than on code. Front-load the arguing, let multiple models poke holes, only implement once there's nothing left to debate.
+
+**This seems like a lot of steps, but...**
 
 - Most steps are hands-off - you kick them off and wait
 - You're not reading anything until it's been through 1-2 refinement passes
 - For smaller stuff, skip steps - straightforward beads go straight to implementation
+
+A couple quick notes:
+
+- **Beads are for the agents, not for you**. We still use Linear to manage bugs, features, tasks. Beads just lets us break up the work into small, unambiguous pieces that an individual agent can pick up.
+- Keeping an eye on your agent's context window is key. For Opus, I try to keep individual sessions under 70-90k tokens. (For brainstorming or debugging this might be hard, but anything above like 130k you're start getting dumb shit from the agent). If I'm getting over that, I'll stop it and ask it to give me a summary. Then open a new session and start with something like:
+
+> We were working on X - here's a summary. Use ultrathink and familiarize yourself. Let's continue... [insert whatever we were doing here]
+
+- Feedback loops are critical. Give your agent a way to interact with your software. Give them a linter, a type checker, and a test runner. Results will be 2-5x better - especially in implementation. Give them the ability to know when they're making a mistake and self-correct.
+- If an agent makes a bad choice, call it out and tell it to go write in claude/agents.md to *not* make this mistake again. Doesn't always stick, but it does help.
 
 ## The Workflow
 
@@ -36,17 +43,14 @@ I've been promising to write this up. Here's how I'm actually coding with AI the
 - Each reads the codebase independently, critiques the plan
 - A synthesizer consolidates feedback into a v2 (then v3, v4...)
 - Unless I see changes I disagree with, I don't bother reading the plan until it's been through at least one review pass
-
-**Why this matters:** Catching a bad abstraction in a plan costs 30 seconds. Catching it in code costs an hour.
+- Catching a bad design in a plan costs 30 seconds. Catching it in code costs an hour.
 
 ### Step 3: Make Beads
 
 `/make-beads-from-plan <path>` - converts the plan into beads.
 
 - Each bead is a self-contained work unit with context, rationale, and acceptance criteria
-- Flat list of tasks (no epics, minimal dependencies - agents get confused by complex graphs)
-- Subtasks if the work calls for it
-- Everything a "future you" needs to know is in the bead itself
+- Everything a "future agent" needs to know is in the bead itself
 
 ### Step 4: Improve Beads
 
@@ -67,6 +71,7 @@ I've been promising to write this up. Here's how I'm actually coding with AI the
 - Each sub-agent: picks up the bead, does the work, commits (conventional commits), marks complete
 - Reports back issues, bugs, anything notable
 - You're not needed here
+- Because all the work is done in sub-agents, you can chew through a whole feature in like 80k tokens of 'main agent'
 
 ### Step 6: Code Review & More Beads
 
