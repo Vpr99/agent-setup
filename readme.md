@@ -26,15 +26,17 @@ Six weeks ago I was using OpenCode, Beads for task management, and a rotating be
 
 Three things changed:
 
-1. **Opus 4.6 pushed the SoTA forward.** The gap between Opus and the alternatives narrowed to the point where coordination overhead > diversity benefit. One excellent model with real team communication beats four good models passing notes through files.
+1. **Back to Claude Code** Anthropic shipped [Tasks](https://x.com/trq212/status/2014480496013803643) and then [Teams](https://code.claude.com/docs/en/agent-teams) which make Claude Code a plugin-free E2E solution for the brainstorming -> execution flow. Personally, it's worth the loss of the multimodel swarming on reviews and design. This may come back, TBD.
 
-2. **Beads → Claude Tasks.** Beads was an external tool. Claude Tasks are native — `TaskCreate`, `TaskUpdate`, `TaskList` are first-class primitives. More importantly, tasks shifted from imperative ("change this line") to outcome-focused ("this acceptance criterion is true when done"). Opus 4.6 can actually execute on that level of abstraction without producing garbage.
+2. **Beads → Claude Tasks.** Swapped from Beads to Tasks because it's one less piece of overhead to manage. When I (infrequently) want to look at / annotate tasks, [`claude-task-viewer`](https://github.com/L1AD/claude-task-viewer) is great.
 
-3. **Sub-agents → Agent Teams.** Sub-agents were fire-and-forget — they couldn't talk to each other or to a supervisor. Agent Teams give you real coordination: a team lead reviews every diff, blocks/unblocks tasks, rotates workers when context degrades, and escalates when it can't resolve something. Cross-agent communication changed the game.
+3. **Sub-agents → Agent Teams.** Sub-agents were fire-and-forget — they couldn't talk to each other or to a supervisor. Agent Teams give you real coordination: a team lead reviews every diff, blocks/unblocks tasks, rotates workers when context degrades, and escalates when it can't resolve something.
+
+4. **Otucome
 
 The philosophical shift: I stopped telling agents *how* to implement things and started telling them *what done looks like*. That's only possible because the models got good enough to bridge that gap reliably.
 
-I'm also spending about 50/50 between iterating on harnesses, skills, and workflow tooling vs. actually shipping features. That ratio feels right — every hour invested in tightening the feedback loop pays for itself many times over.
+I'm also spending about 30% od my time iterating on harnesses, skills, and workflow tooling vs. actually shipping features. That ratio feels right — every hour invested in tightening the feedback loop pays for itself many times over. Usually this comes in fits & starts as, during work on a feature, I'll see something to improve. I'll either roll it into the current PR or make a new worktree and upstream it right then.
 
 ## The Workflow
 

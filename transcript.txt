@@ -1,0 +1,218 @@
+
+Eric Skram: Um it is so much easier to iterate in planning than it is to iterate in execution. Um so I have a so first step is always like brainstorm a
+Jake King: Yes.
+Eric Skram: problem space. Um I have a I have a skill I have skills for all this s*** that I'm I'm happy to share.
+Jake King: Yeah.
+Eric Skram: Like there's nothing private or special about that. Um but basically it turns um Claude into like a sparring partner for me.
+Jake King: No.
+Eric Skram: like it does goes off and does deep research uh uses um sub agents extensively um to just like go build context push back on my ideas really helped me refine to a solid vision.
+Jake King: Mhm.
+Eric Skram: Um the outcome of that is it's not like an imperative plan in the sense of like oh go change this line of code here go change this line of code here. It's um it's more centered around like the the user outcomes. So like there is it's it's it's a little bit hokey but I have like a bunch of user stories that get resulted out of that.
+ 
+ 
+00:01:25
+ 
+Eric Skram: Um as well as just like high level architectural design.
+Jake King: Mhm.
+Eric Skram: Um I go through a few rounds of um of like automated review on
+Jake King: Okay.
+Eric Skram: that. So like I have I have another one which is basically like a design critique skill that then goes checks it for
+Jake King: Mhm.
+Eric Skram: like is this actually going to solve the problem? What is going to fall apart? What's what's a dumb idea? That sort of thing.
+Jake King: Okay.
+Eric Skram: depending on the scale of thing. I'll do that two, three, four times. Um, and then give it a couple solid like me reviews. So, read through it myself. Like go get super nitpicky. Get that really, really tight. Um, then I um, how up toate are are you on what Anthropics shipping these days?
+Jake King: I'm I'm I'm pretty I'm pretty deep on work trees and like I'm using a ton of sub aents and
+Eric Skram: Okay. Okay, great. Okay.
+ 
+ 
+00:02:16
+ 
+Eric Skram: So,
+Jake King: a couple of name spaces that I'm building natively.
+Eric Skram: do you know teams? Like, do you know the new teams thing? Okay. So,
+Jake King: Yeah.
+Eric Skram: first thing I do with plan is I say go make it into tasks. Um,
+Jake King: Mhm.
+Eric Skram: break that into um I I forget like I I have again I have a whole skill that does this, but um the tasks are again they're not super duper explicit anymore. They used to be like, "Go make this line of code different. Go make this line of code different." But now it's it's more around um like acceptance criteria,
+Jake King: like outcome and acceptance criteria.
+Eric Skram: feedback loops,
+Jake King: Yep.
+Eric Skram: bingo.
+Jake King: Gotcha.
+Eric Skram: Um and that's a big change in like Opus 45 and Opus 46 is that I have been able to do that and not just get trash out. Um so I end up with a bunch of tasks.
+Jake King: Yeah.
+Eric Skram: I don't even read the tasks regularly.
+ 
+ 
+00:02:59
+ 
+Jake King: Yeah.
+Eric Skram: Um, and then I go say go make an agent team where each um, so there's like a supervisor. The the supervisor um, reads all the tasks, delegates them all to teammates. Um, generally one teammate per task and so they're just um, like do you know Ralph? Like the whole Ralph Wigan thing.
+Jake King: Yes.
+Eric Skram: Um it's it's kind of Ralphie but without the actual like honest to god forloop.
+Jake King: Got it. Okay.
+Eric Skram: Um uh so each agent is responsible for like a
+Jake King: Okay.
+Eric Skram: a very thin slice of work. Um, and then they're supposed to do all of their own stuff, which is like make sure the tests pass, um, TDD it if possible, uh, type check, llinter,
+Jake King: Mhm.
+Eric Skram: yada yada yada. Um, and then they commit their work and any any sort of like any issues they ran into, any learnings all get put in the commit message and then the supervisor goes and reads that either tells them to go
+Jake King: Okay.
+Eric Skram: fix like basically looks over their shoulder, tells them to go fix their s*** or um, says looks good to me.
+ 
+ 
+00:04:02
+ 
+Eric Skram: um and just turns through tasks. I can generally get through like 30ish tasks on a context window of the supervisor.
+Jake King: Yep. Before it starts to compress and then cause you
+Eric Skram: But even it so so that's the thing is like it
+Jake King: issues.
+Eric Skram: doesn't actually compression in the supervisor doesn't actually cause problems per se in a way that like compression in a worker would um because all of the
+Jake King: Yeah.
+Eric Skram: things that they need to know are captured in all of the tasks.
+Jake King: Mhm.
+Eric Skram: Um and other than that the the slice of things that they have actually have to understand which is like did this agent diverge from the plan? Did they diverge from the task? Did they diverge from um like my instructions in cloud MD are fairly like it's not a lot there to to kind of forget.
+Jake King: Got it. Got it.
+Eric Skram: So it's not perfect.
+Jake King: Got it.
+Eric Skram: It's not I can't let it run forever. But for a reasonably sized feature I I can let it run for an hour and a half
+ 
+ 
+00:04:56
+ 
+Jake King: Like you can you can let it run for a a fairly considerable amount of time.
+Eric Skram: and it's fine.
+Jake King: That's awesome.
+Eric Skram: Um,
+Jake King: That's really awesome. Have you found um so your iteration kind of loop on
+Eric Skram: yes.
+Jake King: planning and now the supervisor's observations of iterations on execution? Is it often AB testing between li libraries or packages or
+Eric Skram: Yes.
+Jake King: dependencies or is it like is it like very taskspecific within a single code base and on a like in a work tree? Hey, I'm doing this complicated thing over here. from doing this complicated thing over here, but they're relatively the same from a dependency standpoint. Node 20 node 18 to node 20,
+Eric Skram: Can you say that a different way?
+Jake King: I'm benchmarking OpenSSL version X versus OpenSSL version
+Eric Skram: So, okay. Um,
+Jake King: Y.
+Eric Skram: generally I'm not doing those kinds of things. So I actually have a different workflow for that.
+Jake King: Okay.
+Eric Skram: Um so for those so those are the kinds of tasks that I or like take a migration for instance
+ 
+ 
+00:05:59
+ 
+Jake King: Yeah. Yeah.
+Eric Skram: like um we're we're gradually moving off of Dino onto bun for reasons which I'm happy to get into. Um uh because I think that they would probably be be legitimately interesting and useful to you.
+Jake King: Yeah. No,
+Eric Skram: Um but yeah,
+Jake King: I've I've actually been seeing that as a bit of a trend recently. It's quite funny.
+Eric Skram: it's there there are some things there's some things I'm going to be missing, but um yeah, it's a it's a whole uh for those kinds of tasks. I I found that the the results are actually worse. If you say, "Okay, I want to plan all this work out ahead of time." Um because for those like broad things, it's going to miss s***. Um, an example of this that I did was uh switching our like in the effort to do this like switching our unit test from um like Dino's built-in testr runner to be test um instead.
+Jake King: Got it. Yep.
+Eric Skram: So wants to do that ahead of time like ahead of time plan break down into tasks follow that loop.
+ 
+ 
+00:07:02
+ 
+Eric Skram: Uh didn't work well. Um that's a case where I pull out like an actual honest to god Ralph loop.
+Jake King: Nice. Just get it if you want it.
+Eric Skram: It's just I have ral.sh SH and I and I say pick one run basically pick a file that has denino test in it.
+Jake King: Yeah.
+Eric Skram: Grep for denino test swap that file to vest you are done when the checks are green and v test run that file passes. Continue to the next one. Um and it just chewed through that overnight. Um and it was 20 minutes of fiddling to get it right and then we just shipped it.
+Jake King: Yeah. You're not building harnesses or scripts or things like that for,
+Eric Skram: So
+Jake King: you know, for it to programmatically do those updates and then forcing it to go and run. Okay. There's there's like two distinct worlds that I've found as well.
+Eric Skram: it's
+Jake King: Like there's this like again the Gen Z versus Millennial approach.
+Eric Skram: I
+ 
+ 
+00:07:51
+ 
+Jake King: It's like, oh, I'll get Claude to write the script to do the execution. Is this kind of legacy mode of thinking? And then there's the Ralph Loop for everyone that's like actually been developing software for the last 15
+Eric Skram: Yeah. So,
+Jake King: years.
+Eric Skram: so for building harnesses there, I mean claw is the best thing to happen to CLI ever.
+Jake King: Oh,
+Eric Skram: Um like so so for four different classes of things
+Jake King: unreal.
+Eric Skram: that are are more subjective. Um I'm I'm definitely writing a lot of harnesses.
+Jake King: Yeah.
+Eric Skram: Like I wrote um I wrote an eval harness yesterday um that
+Jake King: Yeah.
+Eric Skram: just the it's it's literally not intended for me. It's intended for agents to be able to diagnose and basically eval our agents.
+Jake King: Interesting.
+Eric Skram: Um and that works good. Good
+Jake King: And are you have you found that it's worked well enough to keep your
+Eric Skram: enough.
+Jake King: workflow relatively clean? Has it given you like what what like order of magnitude was that in terms of improvement of of your experience?
+ 
+ 
+00:08:53
+ 
+Jake King: Yeah, I I was going to say I I heard something very I heard something really similar from a friend of mine uh like
+Eric Skram: 5x.
+Jake King: he's doing just doing a ton of iOS app development right now and he's just like figured out harnesses now. I'm in a like I'm in a like he's in a different place than he was three weeks ago.
+Eric Skram: It's Yeah.
+Jake King: I I think I think the the probably the most interesting thing that came out of it though is he he also
+Eric Skram: Yeah.
+Jake King: explained to me that the loops like where he's getting up to date as to what you know what what patterns and what what are patterns and what are antiatterns is changing every couple of weeks as well. So it's like it's a it's a really hard kind it's it's very different than building two two years ago,
+Eric Skram: Yep.
+Jake King: a year ago, six months ago even.
+Eric Skram: Oh god. You you have to be you have to be constantly evolving.
+Jake King: Oh.
+Eric Skram: I am spending I mean so just kind of as a broad strokes like I'm shipping probably four to 5,000 lines of code a day at this point and again not that is not a flex that is just
+ 
+ 
+00:09:44
+ 
+Jake King: H.
+Eric Skram: a statement. Um and uh I am spending a lot more
+Jake King: No.
+Eric Skram: time on harnesses and tech debt. Like I'm basically doing like a 50-50 split between iterating on harnesses and skills and all this other kind of ancillary s*** and 50% on actually shipping features because that I have found that that is more effective than me spending 80% of my time on features.
+Jake King: Have you found that like what you know if you were to if you kind of describe the timing of that loop what is the longest pole in the tent in that refactor kind of test harness development kind of workflow right now QA and is it QA on
+Eric Skram: QA QA. Um,
+Jake King: the runtime is it QA on the environment that the software runs is
+Eric Skram: it is it is it is QA on the user experience
+Jake King: it code what like what's what's the
+Eric Skram: side. Um,
+Jake King: Gotcha.
+Eric Skram: if I was writing a CLI that was just a CLI, I would be able to probably double my output easily because everything is so easily verifiable.
+ 
+ 
+00:11:02
+ 
+Eric Skram: Easily and rapidly verifiable.
+Jake King: that that's the world I'm living in right now and it's it's why kind of iteration for
+Eric Skram: Yeah,
+Jake King: me is kind of like today I'll have something in three days I'll have something completely different.
+Eric Skram: it looks fundamentally different. Yeah,
+Jake King: Yeah.
+Eric Skram: totally. Um,
+Jake King: Um,
+Eric Skram: I'm getting there.
+Jake King: interesting.
+Eric Skram: I'm getting there. Like agent controlled browsers and doing like kind of new age I was going to say zoomer selenium stuff is like it's still kind of fine. It's fine. It's not great but it's
+Jake King: I I also don't think well look I I think we're starting to see some really
+Eric Skram: fine.
+Jake King: interesting stuff on that kind of on that track kind of coming out of the coming out of the woodwork as well.
+Eric Skram: Yeah.
+Jake King: Um when you're when you're kind of working on the obviously you've got your different
+Eric Skram: Sure.
+Jake King: work trees you've built you've you've started building your harnesses.
+ 
+ 
+00:11:52
+ 
+Jake King: Um any any harnesses you can share with me or any kind of abstractions of harnesses you can share with me would be super helpful to
+Eric Skram: Yeah. Yeah,
+Jake King: see.
+Eric Skram: totally. Yeah, I got you. I'll send you some
+Jake King: Um um couple of reasons why you know I think I think the harness kind
+Eric Skram: stuff.
+Jake King: of concept is now starting to fall into place and main mainly for token optimization not because we don't want to chew tokens. People are happy to chew tokens so everyone's happy to spend as much as they want on claude and it's getting cheaper anyway.
+Eric Skram: Yep.
+Jake King: Um what they're looking for is like a really fast iteration loop right like I want to go from A to CD
+Eric Skram: Totally.
+Jake King: build run test and then have sub agents do a lot of those those tasks in between.
+Eric Skram: Yeah.
+Jake King: Um,
+Eric Skram: Yeah.
+Jake King: where it's where it's kind of getting interesting is one of my limitations now is I'm able to run about I want to say 20 sub aents on my local machine.
